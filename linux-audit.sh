@@ -19,14 +19,37 @@ if [[ $(uname -s) != Linux ]]; then
     exit 1
 fi
 
+bold_cyan='' cyan='' green='' yellow='' magenta='' reset=''
+if [[ -t 1 && ${TERM:-dumb} != dumb && -z ${NO_COLOR:-} ]]; then
+    bold_cyan=$'\e[1;36m'
+    cyan=$'\e[36m'
+    green=$'\e[32m'
+    yellow=$'\e[33m'
+    magenta=$'\e[35m'
+    reset=$'\e[0m'
+fi
+
 section() {
-    printf '\n== %s ==\n' "$1"
+    printf '\n%s== %s ==%s\n' "$bold_cyan" "$1" "$reset"
+}
+
+finding() {
+    local status=$1 format=$2 color
+    shift 2
+    case "$status" in
+        OK) color=$green ;;
+        REVIEW) color=$yellow ;;
+        UNKNOWN) color=$magenta ;;
+        INFO) color=$cyan ;;
+    esac
+    printf '%s[%s]%s ' "$color" "$status" "$reset"
+    printf "$format\n" "$@"
 }
 
 show() {
     local label=$1
     shift
-    printf '\n-- %s --\n' "$label"
+    printf '\n%s-- %s --%s\n' "$cyan" "$label" "$reset"
     if ! command -v "$1" >/dev/null 2>&1; then
         printf 'Unavailable (%s missing)\n' "$1"
     elif ! "$@" 2>&1; then
@@ -37,28 +60,28 @@ show() {
 check_sysctl() {
     local path=$1 expected=$2 label=$3 observed
     if ! { read -r observed < "$path"; } 2>/dev/null; then
-        printf '[UNKNOWN] %s (unavailable)\n' "$label"
+        finding UNKNOWN '%s (unavailable)' "$label"
     elif [[ $observed == "$expected" ]]; then
-        printf '[OK] %s (%s)\n' "$label" "$observed"
+        finding OK '%s (%s)' "$label" "$observed"
     else
-        printf '[REVIEW] %s (found %s, expected %s)\n' "$label" "$observed" "$expected"
+        finding REVIEW '%s (found %s, expected %s)' "$label" "$observed" "$expected"
     fi
 }
 
 check_permissions() {
     local path=$1 forbidden=$2 details mode uid gid
     if ! details=$(stat -Lc '%a %u %g' -- "$path" 2>/dev/null); then
-        printf '[UNKNOWN] %s (ownership and permissions unavailable)\n' "$path"
+        finding UNKNOWN '%s (ownership and permissions unavailable)' "$path"
         return
     fi
     read -r mode uid gid <<< "$details"
     if [[ ! $mode =~ ^[0-7]{3,4}$ || ! $uid =~ ^[0-9]+$ || ! $gid =~ ^[0-9]+$ ]]; then
-        printf '[UNKNOWN] %s (invalid ownership or permissions data)\n' "$path"
+        finding UNKNOWN '%s (invalid ownership or permissions data)' "$path"
     elif [[ $uid != 0 ]] || (( (8#$mode & forbidden) != 0 )); then
-        printf '[REVIEW] %s expected root ownership and restricted permissions (UID %s, GID %s, mode %s)\n' \
+        finding REVIEW '%s expected root ownership and restricted permissions (UID %s, GID %s, mode %s)' \
             "$path" "$uid" "$gid" "$mode"
     else
-        printf '[OK] %s (UID %s, GID %s, mode %s)\n' "$path" "$uid" "$gid" "$mode"
+        finding OK '%s (UID %s, GID %s, mode %s)' "$path" "$uid" "$gid" "$mode"
     fi
 }
 
@@ -102,11 +125,11 @@ check_permissions /etc/shadow 0037
 shopt -s nullglob
 cpu_status_files=(/sys/devices/system/cpu/vulnerabilities/*)
 if (( ${#cpu_status_files[@]} == 0 )); then
-    printf '[UNKNOWN] No kernel CPU vulnerability entries available.\n'
+    finding UNKNOWN 'No kernel CPU vulnerability entries available.'
 fi
 for path in "${cpu_status_files[@]}"; do
     if ! { read -r status < "$path"; } 2>/dev/null; then
-        printf '[UNKNOWN] CPU %s (status unavailable)\n' "${path##*/}"
+        finding UNKNOWN 'CPU %s (status unavailable)' "${path##*/}"
         continue
     fi
     case "$status" in
@@ -114,7 +137,7 @@ for path in "${cpu_status_files[@]}"; do
         'Not affected'*) result=OK ;;
         *) result=INFO ;;
     esac
-    printf '[%s] CPU %s: %s\n' "$result" "${path##*/}" "$status"
+    finding "$result" 'CPU %s: %s' "${path##*/}" "$status"
 done
 
 printf '\nPackage advisories require distribution-specific security data.\n'
