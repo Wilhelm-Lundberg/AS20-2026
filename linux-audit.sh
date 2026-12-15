@@ -92,7 +92,7 @@ if [[ -r /etc/os-release ]]; then
 fi
 
 section 'Hardware'
-show 'CPU' lscpu
+show 'CPU' lscpu | sed '/^[[:blank:]]*Flags:/d'
 show 'Memory and swap' free -h
 show 'Block devices' lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINT,MODEL
 show 'Filesystem usage' df -h -x tmpfs -x devtmpfs
