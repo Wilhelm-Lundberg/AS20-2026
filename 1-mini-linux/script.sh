@@ -43,3 +43,12 @@ echo "${GREEN}[*] --- Öppna sockets ---${XX}"
 ss -tulnap
 echo ""
 echo "${YELLOW}=========================================="
+echo ""
+# Extra kommandon från Linpeas/Hacktricks:
+echo "${GREEN}[*] --- Shell ---${XX}"
+(env || set) 2>/dev/null | grep '^SHELL='
+echo ""
+echo "${GREEN}[*] --- Datum ---${XX}"
+date 2>/dev/null
+echo ""
+echo "${YELLOW}=========================================="
