@@ -1,4 +1,5 @@
 # Mina script från AS20 på Frans Schartaus Handelsintitut
+
 Ett Bash-script som knäcker en lista med hashade lösenord samt ett python-script som genererar random hashade sifferkombinationer.
 
 Avändning:
