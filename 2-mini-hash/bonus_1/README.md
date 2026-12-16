@@ -18,5 +18,28 @@ genererade med algoritmen `SHA1(MD5_BIN(password))`.
 - Bash
 - Hashcat med stöd för hash-recept
 
+## Användning
+
+1. Öppna en terminal och navigera till katalogen där scriptet finns.
+2. Gör scriptet körbart:
+
+   ```bash
+   chmod +x hash_cracker.sh
+   ```
+
+3. Starta scriptet:
+
+   ```bash
+   ./hash_cracker.sh
+   ```
+
+4. Ange ett hashvärde på 40 hexadecimala tecken från din egen testmiljö när
+   scriptet frågar efter det och tryck på Enter.
+5. Vänta tills Hashcat har slutfört sökningen. Resultatet visas automatiskt
+   i terminalen. Om ingen matchning hittas visas ett felmeddelande.
+
+> Exemplen utgår från att scriptet heter `hash_cracker.sh`. Anpassa filnamnet
+> vid behov. Hashcat behöver vara installerat innan scriptet körs.
+
 Scriptet är avsett för utbildningssyften och lösenordstestning i
 auktoriserade miljöer.
