@@ -12,3 +12,7 @@ chmod +x crack-hash.sh
 ./crack-hash.sh
 
 ![Skärmdump](dump.png)
+
+Hashes breaked with hashcat!
+
+![Pwned](pwned.png)
