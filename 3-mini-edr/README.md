@@ -1,6 +1,6 @@
 # Övning 3 – Test av Microsoft Defender med EICAR
 
-Uppgiften är att undersöka hur Microsoft Defender reagerar på den ofarliga EICAR-testfilen och vilka händelser som registreras i Windows.
+Syftet är att undersöka hur Microsoft Defender reagerar på den ofarliga EICAR-testfilen och vilka händelser som registreras i Windows.
 
 ## Kör skripten
 
@@ -11,15 +11,19 @@ python .\av-test.py
 .\get-telemetry.ps1
 ```
 
-Python-skriptet beräknar SHA-256, skapar testfilen i Hämtade filer och kontrollerar efter 10 sekunder om den går att läsa. PowerShell-skriptet visar de fyra senaste händelserna med ID 1116 eller 1117. Kontrollera tid och filsökväg för att skilja testet från tidigare körningar.
+Python-skriptet beräknar teststrängens SHA-256, skriver ut en [länk till VirusTotal](https://www.virustotal.com/gui/file/275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f) och skapar testfilen i Hämtade filer. Efter 10 sekunder försöker skriptet läsa filen och jämföra innehållet med EICAR-strängen.
+
+PowerShell-skriptet visar de fyra senaste händelserna med ID 1116 eller 1117 i Defender-loggen. Kontrollera tidpunkt och filsökväg för att hitta rätt körning.
 
 ## Resultat
 
-Filen låg kvar efter det automatiska testet. Vid en manuell genomsökning med `Start-MpScan` loggade Defender följande den 17 december 2026.
+Testet fungerade som avsett. Microsoft Defender upptäckte EICAR-testfilen automatiskt och satte den i karantän. Ingen manuell genomsökning behövdes.
 
-| Tid | Händelse-ID | Loggat resultat |
-| --- | --- | --- |
-| 15:25:08 | 1116 | Hotnamn: `Virus:DOS/EICAR_Test_File` |
-| 15:25:21 | 1117 | Åtgärd: Karantän (slutförd) |
+Efter 10 sekunder kunde Python-skriptet inte längre läsa filen. Skriptet hanterade läsfelet och avslutades utan att krascha.
 
-![Skärmdump](dump.png)
+| Händelse-ID | Loggat resultat |
+| --- | --- |
+| 1116 | Hotnamn: `Virus:DOS/EICAR_Test_File` |
+| 1117 | Åtgärd: Karantän |
+
+[![Skärmdump av testet](dump2.png)](dump.png)

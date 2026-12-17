@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 
+"""Testar AV/EDR-respons i Windows med EICAR-testfilen."""
+
 import platform
 import hashlib
 import time
+import sys
 from pathlib import Path
 
 # Färger för terminalen
@@ -24,15 +27,15 @@ if system == "Windows":
 
 elif system == "Linux":
     print("Linux upptäckt. Detta script är avsett för Windows.")
-    exit()
+    sys.exit()
 
 elif system == "Darwin":
     print("macOS upptäckt. Detta script är avsett för Windows.")
-    exit()
+    sys.exit()
 
 else:
     print(f"Okänt operativsystem ({system}). Avbryter körning.")
-    exit()
+    sys.exit()
 
 # EICAR-teststräng
 eicar_str = r"X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*"
@@ -49,7 +52,7 @@ try:
 except OSError as e:
     print(YELLOW + "[!!!] Filen kunde inte skapas.")
     print(f"[!!!] Felmeddelande: {e}" + RESET)
-    exit(1)
+    sys.exit(1)
 
 # Skriv ut information
 print(f"[+++] Fil skapad i Hämtade filer: {fil}")
@@ -60,7 +63,7 @@ print(line + RESET)
 # Vänta på AV/EDR-respons
 print(YELLOW + "\n[...] Ger AV möjlighet att detektera och karantänisera testfilen ...")
 
-# Animerad progressbar i 3 sekunder
+# Animerad progressbar i 10 sekunder
 for i in range(21):
     progress = "#" * i + " " * (20 - i)
     procent = i * 5
@@ -86,15 +89,18 @@ try:
     else:
         print(YELLOW + "[!] Filens innehåll har förändrats.")
 
-except FileNotFoundError:
+except OSError as e:
     print(YELLOW + "[!!!] Filen kunde inte läsas!")
     print("[!!!] Antivirus har möjligen tagit bort eller karantänat filen.")
+    print(f"[!!!] Felmeddelande: {e}")
 
     print(GREEN + "\n[---] Möjlig AV/EDR-respons. Kontrollera skyddshistoriken.")
 
 except Exception as e:
-    print(YELLOW + "[!!!] Filen kunde inte läsas!")
-    print(f"[!!!] Felmeddelande: {e}")
+    print(RED + f"[!!!] Ett oväntat fel uppstod: {e}")
+
+# Återställ terminalens färg
+print(RESET, end="")
 
 # Återställ terminalens färg
 print(RESET, end="")
