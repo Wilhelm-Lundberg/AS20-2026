@@ -22,4 +22,4 @@ Filen låg kvar efter det automatiska testet. Vid en manuell genomsökning med `
 | 15:25:08 | 1116 | Hotnamn: `Virus:DOS/EICAR_Test_File` |
 | 15:25:21 | 1117 | Åtgärd: Karantän (slutförd) |
 
-[Visa skärmbilden från testet (dump.png)](./dump.png)
+![Skärmdump](dump.png)
