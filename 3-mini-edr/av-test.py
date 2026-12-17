@@ -101,6 +101,3 @@ except Exception as e:
 
 # Återställ terminalens färg
 print(RESET, end="")
-
-# Återställ terminalens färg
-print(RESET, end="")
