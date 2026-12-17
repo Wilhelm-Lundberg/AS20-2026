@@ -26,4 +26,5 @@ Efter 10 sekunder kunde Python-skriptet inte längre läsa filen. Skriptet hante
 | 1116 | Hotnamn: `Virus:DOS/EICAR_Test_File` |
 | 1117 | Åtgärd: Karantän |
 
-[![Skärmdump av testet](dump2.png)](dump.png)
+![Skärmdump av testet](dump2.png)
+![När det inte funkar](dump.png)
