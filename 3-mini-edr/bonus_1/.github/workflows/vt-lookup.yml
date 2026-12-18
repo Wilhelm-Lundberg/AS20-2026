@@ -1,0 +1,25 @@
+name: VirusTotal SHA-256
+on:
+  workflow_dispatch:
+    inputs:
+      sha256:
+        description: SHA-256 (64 hexadecimala tecken)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Hämta filrapport
+        env:
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+          SHA256: ${{ inputs.sha256 }}
+        run: python3 3-mini-edr/vt_lookup.py "$SHA256"
