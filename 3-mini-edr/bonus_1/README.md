@@ -54,3 +54,24 @@ Varje körning gör högst ett anrop utan automatiska omförsök.
 [Gratisnivån](https://docs.virustotal.com/reference/public-vs-premium-api) tillåter
 4 anrop per minut och 500 per dygn. Vid automatisering behöver alla körningar som delar nyckeln
 samordnas. Vänta exempelvis 16 sekunder mellan anrop och håll reda på dygnskvoten.
+
+## Säkerhetsåtgärder
+
+Vid statisk kodanalys med Semgrep identifierades en
+säkerhetsrisk i GitHub Actions-konfigurationen.
+
+Referensen actions/checkout@v4 använde en föränderlig
+versionstagg, vilket potentiellt kan möjliggöra en
+supply chain-attack.
+
+För att minska risken implementerades SHA-pinning genom
+att låsa GitHub Action till en specifik commit med en
+fullständig 40 tecken lång commit-SHA.
+
+Ytterligare säkerhetsåtgärder:
+
+- API-nyckeln hanteras genom GitHub Secrets.
+- Behörigheter begränsas enligt Principle of Least Privilege.
+- Användarens indata valideras innan API-anrop genomförs.
+- Git-autentiseringsuppgifter sparas inte efter checkout.
+- Arbetsflödet har en begränsad körningstid.
