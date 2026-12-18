@@ -18,7 +18,7 @@ cd 3-mini-edr/bonus_1
 
 Välj kommandona för ditt skal. Ange nyckeln när du får frågan. Inmatningen är dold eller maskerad. Lägg aldrig nyckeln i källkoden eller i Git.
 
-**Zsh**
+#### Zsh
 
 ```zsh
 read -rs "VT_API_KEY?VirusTotal API-nyckel: "
@@ -26,7 +26,7 @@ echo
 export VT_API_KEY
 ```
 
-**Bash**
+#### Bash
 
 ```bash
 read -rsp 'VirusTotal API-nyckel: ' VT_API_KEY
@@ -34,7 +34,7 @@ echo
 export VT_API_KEY
 ```
 
-**PowerShell 7.1 eller senare**
+#### PowerShell 7.1 eller senare
 
 ```powershell
 $env:VT_API_KEY = Read-Host 'VirusTotal API-nyckel' -MaskInput
