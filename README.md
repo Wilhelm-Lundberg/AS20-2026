@@ -84,8 +84,6 @@ instruktioner och tillhörande filer.
 - Undvik att versionshantera känsliga uppgifter.
 - Granska skript innan de körs.
 
-## Exempel på körning
-
 ![Skärmdump](dump.png)
 
 ## Individuellt programmeringsprojekt
